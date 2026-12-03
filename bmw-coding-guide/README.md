@@ -53,6 +53,14 @@ bmw-coding/
 - Предупреждения о brick, АКБ, бэкапе FA, неверном target
 - Без поощрения пиратства: TokenMaster-сервис закрыт; для Secure Coding — актуальные платные сервисы подписанных NCD / легитимные источники PSdZData
 
+## Regression search
+
+```bash
+node scripts/regression-search.mjs
+```
+
+Проверяет: «прошить фары ф30»→F30, «фары F10 Full LED»→F10, «русский M3 2017»→F8x.
+
 ## Research
 
 Заметки исследования: Project store → `internal/bmw-coding-research.md`.
