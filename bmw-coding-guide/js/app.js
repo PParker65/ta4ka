@@ -4,7 +4,7 @@ import {
   rankJobs,
   buildContextBanner,
   applyContextToJob,
-} from "./smart.js";
+} from "./smart.js?v=20261203f30";
 
 const STORAGE_VIN = "bmwCoding.vin";
 const STORAGE_PROGRESS = "bmwCoding.progress.v1";
