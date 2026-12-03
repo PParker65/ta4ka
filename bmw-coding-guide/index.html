@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BMW Coding Guide — чеклисты кодирования</title>
+  <meta name="description" content="Пошаговые DIY-чеклисты кодирования и прошивки BMW. Русский интерфейс. Owner-only." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <p class="brand-name">BMW Coding Guide</p>
+        <p class="brand-sub">DIY · owner · checklist</p>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Разделы">
+      <button type="button" class="nav-btn is-active" data-view="home">Каталог</button>
+      <button type="button" class="nav-btn" data-view="safety">Безопасность</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-home" class="view is-visible" aria-label="Каталог заданий">
+      <div class="hero">
+        <p class="eyebrow">Для новичка · клик за кликом</p>
+        <h1>Что сделать<br /><span class="accent">с машиной?</span></h1>
+        <p class="lede">Пишите как человеку: модель, год, что сделать. Мы вытащим кузов и задачу, спросим VIN если машина неясна, и всё равно откроем beginner-чеклист — без тупика «ничего не найдено».</p>
+      </div>
+
+      <form class="search-panel" id="search-form" autocomplete="off">
+        <label class="field">
+          <span>Что сделать? (своими словами)</span>
+          <input id="query" type="search" placeholder="Например: русский язык в M3 2017 / на F10 поменял фары на Full LED" enterkeyhint="search" />
+        </label>
+        <label class="field field-vin">
+          <span>VIN <em>(уточняет год и подсказки; только в браузере)</em></span>
+          <input id="vin" type="text" maxlength="17" spellcheck="false" placeholder="17 символов, напр. WBS…" inputmode="text" autocomplete="off" />
+        </label>
+        <button type="submit" class="btn primary" id="btn-search">Открыть чеклист</button>
+      </form>
+
+      <div id="understand-panel" class="understand" hidden aria-live="polite"></div>
+
+      <div class="banner warn" role="note">
+        <strong>DIY владельца своего авто.</strong> Ошибка кодирования/flash может повредить блок, разрядить АКБ или сорвать гарантию. Бэкап FA/NCD. Без пиратства — файлы и токены только из платных/легальных источников.
+      </div>
+
+      <div class="section-head">
+        <h2>Сценарии</h2>
+        <p id="result-meta" class="muted">Загрузка каталога…</p>
+      </div>
+      <div id="job-grid" class="job-grid"></div>
+    </section>
+
+    <section id="view-safety" class="view" aria-label="Безопасность" hidden>
+      <article class="doc">
+        <h1>Безопасность и тон</h1>
+        <ul class="rules">
+          <li>Только свой автомобиль. Не обходите Secure Coding «кряками».</li>
+          <li>Battery maintainer на длинных сессиях и любом TAL/flash.</li>
+          <li>Изменённую FA в VCM не записывать без явной необходимости и понимания последствий.</li>
+          <li>TokenMaster-сервис токенов закрыт (~2022). Для ID8 Secure Coding — актуальный E-Sys + сервис подписанных NCD.</li>
+          <li>Неясные коды помечайте проверкой по VIN/FA — не изобретайте SALAPA.</li>
+        </ul>
+        <p class="muted">Подробные research-notes хранятся отдельно в Project store: <code>internal/bmw-coding-research.md</code>.</p>
+      </article>
+    </section>
+
+    <section id="view-job" class="view" aria-label="Чеклист задания" hidden>
+      <button type="button" class="back-link" id="btn-back">← К каталогу</button>
+      <div id="job-root"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Локальное приложение · данные в <code>data/jobs/</code> · прогресс чеклиста в localStorage</p>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

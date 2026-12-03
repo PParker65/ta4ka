@@ -1,0 +1,177 @@
+{
+  "id": "f8x-2015-2018-russian-language",
+  "title": "F8x M3/M4 (~2015–2018) — русский язык для новичка",
+  "status": "ready",
+  "category": "language",
+  "locale": "ru",
+  "vehicle": {
+    "series": "F80 / F82 / F83 (M3/M4)",
+    "modelYear": "примерно 2015–2018 (и соседние годы с NBT / NBT Evo)",
+    "market": "часто US/JP/KR — смотрите свою FA",
+    "system": "Обычно HU_NBT или HU_NBT2 (NBT / NBT Evo) + KOMBI",
+    "goal": "Русский в меню экрана и на приборке"
+  },
+  "summary": "Для M3/M4 F8x типичный путь проще, чем на iDrive 8: в файле комплектации убираете старый язык (часто 853 English), добавляете 6UD Russian, кодируете экран и приборку кнопкой Code. Изменённую FA в машину (VCM) не записываем. Если у вас NBT Evo (HU_NBT2) и Code ругается requestOutOfRange / чёрный экран — это блокировка региона; не долбите дальше, см. раздел проблем. Карты навигации отдельно.",
+  "codingVsFlash": {
+    "verdict": "Обычно только кодирование. Прошивка речи нужна редко (если пакета нет / голос).",
+    "coding": "FA: −язык/национальная опция рынка +6UD (+548 по желанию). Code: HU_NBT или HU_NBT2 + KOMBI. FA в VCM не писать.",
+    "flash": "Только если после coding нет языка или нужен speech-пакет — тогда PSdZData Full и точечный TAL (сложнее; новичкам с напарником).",
+    "mapsNote": "Русское меню ≠ карты. FSC навигации — отдельная покупка."
+  },
+  "userAlreadyHas": ["Желательно ENET + E-Sys + PSdZData Lite"],
+  "prerequisites": [
+    "Windows-ноут, ENET, зарядное на АКБ",
+    "E-Sys (часто ветка 3.2x–3.3x + launcher; TokenMaster мёртв — берите ESysUltra/E-Sys MAX под вашу версию)",
+    "Папка C:\\Data\\Backup\\F8x_VIN\\",
+    "Знать: NBT или NBT Evo (после Read ECU будет видно HU_NBT vs HU_NBT2)"
+  ],
+  "purchases": [
+    {
+      "item": "Launcher для E-Sys (если параметры «пустые» / нет token)",
+      "why": "Без launcher на многих сборках неудобно читать названия параметров; старый TokenMaster не работает с ~2022",
+      "where": "ESysUltra https://esysultra.com/ (~€110) или E-Sys MAX https://esysmax.com/ (~$99 lifetime). Для классического F8x часто хватает E-Sys 3.3x + актуальный launcher.",
+      "priceApprox": "~€110 или ~$99 (сверяйте сайт)",
+      "link": "https://esysultra.com/",
+      "howToBuy": "Купите → установите → активируйте → всегда запускайте E-Sys через launcher.",
+      "whatYouGet": "Программа + ключ",
+      "whereToPutOnPc": "Обычная установка Windows; путь PSdZData укажите в настройках"
+    },
+    {
+      "item": "Подписанные NCD (нужны НЕ всегда на F8x)",
+      "why": "На классическом NBT часто хватает кнопки Code. На части поздних/защищённых блоков или если Code отказал — тогда Online Services.",
+      "where": "https://os.esysultra.com/info — SecureCoding ≈ 20 credits ≈ €20 за успешный запрос",
+      "priceApprox": "~€20 / запрос",
+      "link": "https://os.esysultra.com/info",
+      "howToBuy": "Credits → OnlineKey+PIN → SecureCoding → загрузить FA+SVT → скачать .ncd",
+      "whatYouGet": ".ncd",
+      "whereToPutOnPc": "C:\\Data\\NCD\\VIN\\"
+    },
+    {
+      "item": "Снятие Region Lock / VO lock для NBT Evo (только если поймали ошибку)",
+      "why": "На HU_NBT2 из некоторых рынков VO-coding языка даёт requestOutOfRange или чёрный экран",
+      "where": "Платные сервисы вроде Feature Installer / HUTOOL / FEM-unlock — покупайте осознанно у известных продавцов; это не BMW AG",
+      "priceApprox": "зависит от сервиса (десятки–сотни $) — уточняйте",
+      "link": null,
+      "howToBuy": "Сначала подтвердите, что у вас именно HU_NBT2 и ошибка/чёрный экран. Потом сервис под ваш VIN.",
+      "whatYouGet": "Разблокировка / патч по инструкции продавца",
+      "whereToPutOnPc": "По инструкции продавца"
+    }
+  ],
+  "vinNotes": "VIN уточняет год (10-й символ) и помогает заказать FSC карт. Кузов F80 vs F82 лучше подтвердить: седан или купе.",
+  "phases": [
+    {
+      "id": "prep",
+      "title": "Шаг 0. Подготовка",
+      "intro": "Контекст: {{chassisDisplay}} {{yearDisplay}}. Ничего в машину пока не пишем.",
+      "steps": [
+        {
+          "id": "prep-context",
+          "title": "Проверьте, что машина из семейства F8x / M3–M4 нужных лет",
+          "detail": "Седан M3 = часто F80, купе M4/M3 = F82. Год {{yearDisplay}}.\nЕсли у вас уже G80/G82 (2021+) — этот сценарий не тот; нужен другой (iDrive 8 / Secure Coding)."
+        },
+        {
+          "id": "prep-power-enet",
+          "title": "Зарядное на АКБ + ENET + зажигание ON (мотор можно не заводить)",
+          "detail": "OBD слева внизу у руля → ENET → Ethernet ноутбука.\nПодождите до минуты: адрес 169.254.… и жёлтый треугольник сети — нормально.\nVPN выключить."
+        },
+        {
+          "id": "prep-connect",
+          "title": "E-Sys → Connect → выберите платформу Fxxx → Connection via VIN",
+          "detail": "В списке кузовов выберите подходящую ветку F080 / F020 series (как принято в вашей версии E-Sys для F8x) — не DIRECT наугад.\nConnect. Должен появиться ваш VIN."
+        },
+        {
+          "id": "prep-backup",
+          "title": "Expert Mode → Coding: Read FA, Save; Read (ECU), Save; Read Coding Data для HU и KOMBI",
+          "detail": "Сохраните в C:\\Data\\Backup\\F8x_VIN\\ файлы FA_ORIGINAL, SVT_ORIGINAL, HU.ncd, KOMBI.ncd.\nЗапишите имя блока экрана: HU_NBT или HU_NBT2.",
+          "warning": "Без бэкапа не продолжайте."
+        }
+      ]
+    },
+    {
+      "id": "fa",
+      "title": "Шаг 1. Правим FA на ноутбуке",
+      "intro": "FA в машину не пишем.",
+      "steps": [
+        {
+          "id": "fa-edit",
+          "title": "Edit → SALAPA: уберите старый язык/нацию, добавьте 6UD",
+          "detail": "Правой кнопкой Delete на ненужном Language/National (примеры: 853 English для US; для JP часто 807+852; для KR 802+867; для CN 8AA+866 — СМОТРИТЕ СВОЙ список).\nПравой кнопкой на SALAPA-Element → New → SALAPA-Element → введите 6UD.\nПо желанию +548 (км).\nДискета Save → FA_RU.xml в C:\\Data\\FA\\.\nВернитесь в Coding, согласитесь использовать изменённый FA (Yes), Activate FA.",
+          "uncertain": true,
+          "uncertainNote": "Удаляйте только то, что реально есть в ВАШЕЙ FA."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Шаг 2. Code экрана и приборки",
+      "intro": null,
+      "steps": [
+        {
+          "id": "code-hu",
+          "title": "Read (ECU) → правой кнопкой по HU_NBT или HU_NBT2 → Code → Close",
+          "detail": "Дождитесь конца. Экран может перезагрузиться — это нормально.\nЕсли ошибка requestOutOfRange / Not executable на HU_NBT2 — стоп, см. шаг проблем ниже. Не повторяйте Code десятки раз."
+        },
+        {
+          "id": "code-kombi",
+          "title": "Правой кнопкой по KOMBI → Code → Close",
+          "detail": "Приборка моргнёт, стрелки упадут/поднимутся, время может сброситься — нормально."
+        },
+        {
+          "id": "code-verify",
+          "title": "Проверьте язык в iDrive и на приборке",
+          "detail": "Settings → Language → Russian.\nЕсли язык не default — выберите вручную.\nВыкл/вкл зажигание — язык остался?"
+        }
+      ]
+    },
+    {
+      "id": "problems",
+      "title": "Шаг 3. Если не вышло (NBT Evo / region lock)",
+      "intro": "Только для проблемных HU_NBT2.",
+      "steps": [
+        {
+          "id": "prob-identify",
+          "title": "Зафиксируйте точный текст ошибки и тип HU",
+          "detail": "requestOutOfRange при Code с изменённой FA ≈ VO coding lock.\nЧёрный экран + Not executable ≈ region/coding lock.\nТогда обычный VO-путь может не подойти: нужен FDL через launcher/BimmerCode ИЛИ снятие lock платным инструментом — после бэкапа.",
+          "uncertain": true,
+          "uncertainNote": "Не ставьте «разблокировки» с неизвестных ссылок."
+        },
+        {
+          "id": "prob-fdl",
+          "title": "Запасной путь знающих: FDL LANGUAGE_RUSSIAN (нужен launcher)",
+          "detail": "В FDL редакторе HU аккуратно выставляют русский в список языков. На region-lock машинах неправильные COUNTRY/LANGUAGE могут дать чёрный экран — только с бэкапом .ncd и пониманием отката (Code заводским .ncd).",
+          "warning": "Новичку без опыта FDL лучше остановиться и позвать помощи."
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Шаг 4. Финиш",
+      "intro": null,
+      "steps": [
+        {
+          "id": "verify-maps",
+          "title": "Не ждите, что карты стали «русскими/евро» сами",
+          "detail": "Навигация может стать неактивной после смены региона — это отдельная тема FSC/карт."
+        },
+        {
+          "id": "verify-keep",
+          "title": "Сохраните FA_RU и свежие .ncd рядом с бэкапом",
+          "detail": "C:\\Data\\Backup\\F8x_VIN\\final\\"
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    { "title": "Write FA в VCM", "detail": "Для языка не нужно." },
+    { "title": "Путаете G80 с F80", "detail": "Новые M3 — другой мир (Secure Coding)." },
+    { "title": "Долбите Code на залоченном NBT Evo", "detail": "Сначала разберитесь с lock." }
+  ],
+  "openQuestions": [
+    "HU_NBT или HU_NBT2?",
+    "Рынок: US / JP / KR / EU?",
+    "Нужны ли карты сразу?"
+  ],
+  "references": [
+    { "title": "Базовая русификация DRIVE2", "url": "https://www.drive2.ru/b/711419208616907328/" }
+  ]
+}

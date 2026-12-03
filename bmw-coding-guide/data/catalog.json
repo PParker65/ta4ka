@@ -1,0 +1,624 @@
+{
+  "version": 3,
+  "title": "BMW Coding Guide",
+  "locale": "ru",
+  "disclaimer": "Только для владельца своего автомобиля (DIY). Ошибка кодирования/прошивки может повредить блок, разрядить АКБ или нарушить гарантию. Сначала бэкап FA/NCD/FSC. TokenMaster мёртв. Файлы и подписи — из платных/понятных источников (ESysUltra Online Services и т.п.). Не всё BMW покрыто: готовы сценарии помечены «готов», остальные — честные заготовки.",
+  "jobs": [
+    {
+      "id": "g42-2023-us-russian-language",
+      "file": "jobs/g42-2023-us-russian-language.json",
+      "title": "G42 США 2023 → русский язык (iDrive 8)",
+      "short": "Пошагово для новичка: меню, приборка, голос; что купить и куда класть файлы",
+      "category": "language",
+      "status": "ready",
+      "tags": [
+        "G42",
+        "MY2023",
+        "US",
+        "iDrive 8",
+        "MGU",
+        "6UD",
+        "русский"
+      ],
+      "keywords": [
+        "русский",
+        "russian",
+        "язык",
+        "language",
+        "g42",
+        "m240",
+        "idrive 8",
+        "mgu",
+        "us",
+        "америка",
+        "русификация",
+        "русифицировать",
+        "сделать русским",
+        "перевод"
+      ]
+    },
+    {
+      "id": "g42-adas-radar-lane-keep",
+      "file": "jobs/g42-adas-radar-lane-keep.json",
+      "title": "Радар спереди + удержание полосы (G42 ~2023)",
+      "short": "ACC / KAFAS / калибровка ISTA — железо, FA, FSC, для новичка",
+      "category": "adas",
+      "status": "ready",
+      "tags": [
+        "G42",
+        "ACC",
+        "KAFAS",
+        "5AU",
+        "5DF",
+        "radar",
+        "lane keep"
+      ],
+      "keywords": [
+        "радар",
+        "радар в капот",
+        "радар в капоте",
+        "капот",
+        "acc",
+        "круиз",
+        "адаптивный круиз",
+        "дистанция",
+        "удержание полос",
+        "удержание полосы",
+        "полоса",
+        "lane keep",
+        "lane assist",
+        "kafas",
+        "камера",
+        "5as",
+        "5au",
+        "5df",
+        "5at",
+        "adas",
+        "driving assistant",
+        "калибровка",
+        "фронтальный радар",
+        "бампер"
+      ]
+    },
+    {
+      "id": "f10-halogen-to-full-led",
+      "file": "jobs/f10-halogen-to-full-led.json",
+      "title": "F10 фары → Full LED (галоген/адаптив)",
+      "short": "Привязка/coding FRM+LHM, 522→552, LWR, ISTA teach-in",
+      "category": "lighting",
+      "status": "ready",
+      "tags": [
+        "F10",
+        "LED",
+        "FRM",
+        "552",
+        "LWR"
+      ],
+      "keywords": [
+        "f10",
+        "фары",
+        "full led",
+        "галоген",
+        "ксенон",
+        "halogen",
+        "xenon",
+        "lwr",
+        "frm",
+        "552",
+        "522",
+        "адаптив",
+        "поменял фары",
+        "ретрофит фар"
+      ]
+    },
+    {
+      "id": "f8x-2015-2018-russian-language",
+      "file": "jobs/f8x-2015-2018-russian-language.json",
+      "title": "F8x M3/M4 (~2015–2018) → русский язык",
+      "short": "Для чайника: NBT/NBT Evo, 6UD, Code HU+KOMBI; без Write FA",
+      "category": "language",
+      "status": "ready",
+      "tags": [
+        "F80",
+        "F82",
+        "M3",
+        "M4",
+        "NBT",
+        "6UD",
+        "русский"
+      ],
+      "keywords": [
+        "русский",
+        "m3",
+        "m4",
+        "f80",
+        "f82",
+        "f83",
+        "f8x",
+        "nbt",
+        "язык",
+        "русификация",
+        "2015",
+        "2016",
+        "2017",
+        "2018"
+      ]
+    },
+    {
+      "id": "video-in-motion",
+      "file": "jobs/video-in-motion.json",
+      "title": "Видео на ходу (Video in Motion)",
+      "short": "Смотреть видео пока машина едет — с предупреждением о законе",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "video",
+        "VIM",
+        "HU"
+      ],
+      "keywords": [
+        "видео",
+        "video in motion",
+        "на ходу",
+        "кино",
+        "youtube в машине",
+        "видео в движении",
+        "вим"
+      ]
+    },
+    {
+      "id": "digital-speed",
+      "file": "jobs/digital-speed.json",
+      "title": "Цифровая скорость на приборке / HUD",
+      "short": "Показать скорость цифрами",
+      "category": "cluster",
+      "status": "scaffold",
+      "tags": [
+        "DKOMBI",
+        "speed",
+        "HUD"
+      ],
+      "keywords": [
+        "цифровая скорость",
+        "digital speed",
+        "спидометр цифры",
+        "hud скорость",
+        "км/ч на экране"
+      ]
+    },
+    {
+      "id": "comfort-access-tweaks",
+      "file": "jobs/comfort-access-tweaks.json",
+      "title": "Comfort Access — удобные мелочи",
+      "short": "Ключ в кармане: закрытие, зеркала, хвост",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "BDC",
+        "comfort access"
+      ],
+      "keywords": [
+        "комфорт доступ",
+        "comfort access",
+        "бесключевой",
+        "ключ в кармане",
+        "хвост открыть ногой",
+        "комфортный доступ"
+      ]
+    },
+    {
+      "id": "legal-disclaimer-disable",
+      "file": "jobs/legal-disclaimer-disable.json",
+      "title": "Убрать длинный Legal Disclaimer (осторожно)",
+      "short": "Меньше экранов «принять» при старте iDrive",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "disclaimer",
+        "HU"
+      ],
+      "keywords": [
+        "дисклеймер",
+        "legal disclaimer",
+        "принять",
+        "соглашение idrive",
+        "убери предупреждение",
+        "legal"
+      ]
+    },
+    {
+      "id": "battery-registration",
+      "file": "jobs/battery-registration.json",
+      "title": "Регистрация АКБ после замены",
+      "short": "Новый аккумулятор: прописать через ISTA",
+      "category": "service",
+      "status": "scaffold",
+      "tags": [
+        "battery",
+        "IBS",
+        "ISTA"
+      ],
+      "keywords": [
+        "аккумулятор",
+        "батарея",
+        "регистрация акб",
+        "battery registration",
+        "замена батареи",
+        "ibs",
+        "акб"
+      ]
+    },
+    {
+      "id": "injectors-coding",
+      "file": "jobs/injectors-coding.json",
+      "title": "Кодирование форсунок после замены",
+      "short": "Ввести калибровочные коды форсунок в DME",
+      "category": "service",
+      "status": "scaffold",
+      "tags": [
+        "DME",
+        "injectors"
+      ],
+      "keywords": [
+        "форсунки",
+        "инжекторы",
+        "кодирование форсунок",
+        "injectors",
+        "dme",
+        "код форсунки"
+      ]
+    },
+    {
+      "id": "mirror-fold",
+      "file": "jobs/mirror-fold.json",
+      "title": "Складывание зеркал при закрытии",
+      "short": "Зеркала складываются с ключа",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "mirrors",
+        "BDC"
+      ],
+      "keywords": [
+        "зеркала",
+        "складывание зеркал",
+        "mirror fold",
+        "складывать зеркала",
+        "складывание"
+      ]
+    },
+    {
+      "id": "apple-carplay-enable",
+      "file": "jobs/apple-carplay-enable.json",
+      "title": "Apple CarPlay — включить / полный экран",
+      "short": "Если железо есть, а пункта меню нет",
+      "category": "connectivity",
+      "status": "scaffold",
+      "tags": [
+        "CarPlay",
+        "HU",
+        "SFA"
+      ],
+      "keywords": [
+        "carplay",
+        "эппл",
+        "apple carplay",
+        "карплей",
+        "android auto",
+        "полный экран carplay",
+        "car play"
+      ]
+    },
+    {
+      "id": "ambient-light",
+      "file": "jobs/ambient-light.json",
+      "title": "Ambient Light — подсветка салона",
+      "short": "Яркость, цвета, доп. контуры",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "ambient",
+        "LIGHT"
+      ],
+      "keywords": [
+        "ambient",
+        "подсветка",
+        "контурная подсветка",
+        "ambient light",
+        "подсветка салона",
+        "цвет подсветки"
+      ]
+    },
+    {
+      "id": "exhaust-flap",
+      "file": "jobs/exhaust-flap.json",
+      "title": "Клапан выхлопа / звук выпускной",
+      "short": "Открыть заслонку, звук в Sport",
+      "category": "performance",
+      "status": "scaffold",
+      "tags": [
+        "exhaust",
+        "DME"
+      ],
+      "keywords": [
+        "выхлоп",
+        "клапан выхлопа",
+        "exhaust flap",
+        "звук выхлопа",
+        "заслонка"
+      ]
+    },
+    {
+      "id": "start-stop-disable",
+      "file": "jobs/start-stop-disable.json",
+      "title": "Отключить Start-Stop по умолчанию",
+      "short": "Мотор не глушится на каждом светофоре",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "MSA",
+        "start-stop"
+      ],
+      "keywords": [
+        "start stop",
+        "старт стоп",
+        "автозаглушение",
+        "msa",
+        "отключить start stop",
+        "start-stop"
+      ]
+    },
+    {
+      "id": "laser-led-headlight-coding",
+      "file": "jobs/laser-led-headlight-coding.json",
+      "title": "Фары LED / Laser — кодирование и привязка",
+      "short": "После замены фар: coding + адаптации",
+      "category": "lighting",
+      "status": "scaffold",
+      "tags": [
+        "LHM",
+        "LED",
+        "Laser",
+        "LCI"
+      ],
+      "keywords": [
+        "фары",
+        "led",
+        "laser",
+        "лазер",
+        "кодирование фар",
+        "lci фары",
+        "адаптивные фары"
+      ]
+    },
+    {
+      "id": "bdc-keys",
+      "file": "jobs/bdc-keys.json",
+      "title": "Ключи BDC — обучение / доп. ключ",
+      "short": "Прописать новый ключ или удалить потерянный",
+      "category": "security",
+      "status": "scaffold",
+      "tags": [
+        "BDC",
+        "keys"
+      ],
+      "keywords": [
+        "ключ",
+        "ключи",
+        "прописать ключ",
+        "bdc",
+        "доп ключ",
+        "потерял ключ",
+        "обучение ключа"
+      ]
+    },
+    {
+      "id": "maps-fsc",
+      "file": "jobs/maps-fsc.json",
+      "title": "Карты навигации и FSC",
+      "short": "Обновить карты / активировать регион кодом FSC",
+      "category": "navigation",
+      "status": "scaffold",
+      "tags": [
+        "maps",
+        "FSC",
+        "NAV"
+      ],
+      "keywords": [
+        "карты",
+        "навигация",
+        "fsc",
+        "обновить карты",
+        "ece карты",
+        "usb карты",
+        "код навигации"
+      ]
+    },
+    {
+      "id": "remote-start",
+      "file": "jobs/remote-start.json",
+      "title": "Дистанционный запуск / прогрев",
+      "short": "Remote Engine Start если поддерживается",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "remote start",
+        "BDC"
+      ],
+      "keywords": [
+        "дистанционный запуск",
+        "remote start",
+        "прогрев с ключа",
+        "запуск с телефона"
+      ]
+    },
+    {
+      "id": "seatbelt-chime",
+      "file": "jobs/seatbelt-chime.json",
+      "title": "Сигнал ремня / gong",
+      "short": "Тише или изменить поведение напоминания",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "gong",
+        "seatbelt"
+      ],
+      "keywords": [
+        "ремень",
+        "пищалка ремня",
+        "seatbelt",
+        "gong",
+        "сигнал ремня"
+      ]
+    },
+    {
+      "id": "sport-displays",
+      "file": "jobs/sport-displays.json",
+      "title": "Sport Displays / графики мощности",
+      "short": "Графики момента/мощности в iDrive",
+      "category": "cluster",
+      "status": "scaffold",
+      "tags": [
+        "sport displays",
+        "HU"
+      ],
+      "keywords": [
+        "sport displays",
+        "графики мощности",
+        "момент",
+        "спорт дисплей"
+      ]
+    },
+    {
+      "id": "door-soft-close",
+      "file": "jobs/door-soft-close.json",
+      "title": "Доводчики дверей / Soft Close",
+      "short": "Если железо есть — активировать",
+      "category": "comfort",
+      "status": "scaffold",
+      "tags": [
+        "soft close"
+      ],
+      "keywords": [
+        "доводчик",
+        "soft close",
+        "двери доводчик"
+      ]
+    },
+    {
+      "id": "trailer-module",
+      "file": "jobs/trailer-module.json",
+      "title": "Блок прицепа / фаркоп",
+      "short": "Прописка AHM после установки фаркопа",
+      "category": "retrofit",
+      "status": "scaffold",
+      "tags": [
+        "AHM",
+        "trailer"
+      ],
+      "keywords": [
+        "фаркоп",
+        "прицеп",
+        "trailer",
+        "ahm",
+        "блок прицепа"
+      ]
+    },
+    {
+      "id": "tpms-coding",
+      "file": "jobs/tpms-coding.json",
+      "title": "Датчики давления шин RDC/TPMS",
+      "short": "После замены колёс/датчиков",
+      "category": "service",
+      "status": "scaffold",
+      "tags": [
+        "RDC",
+        "TPMS"
+      ],
+      "keywords": [
+        "давление шин",
+        "tpms",
+        "rdc",
+        "датчики давления"
+      ]
+    },
+    {
+      "id": "generic-options-coding",
+      "file": "jobs/generic-options-coding.json",
+      "title": "Кодирование опций (VO/FA) — общий путь",
+      "short": "Добавить/убрать опцию в комплектации и прописать блоки",
+      "category": "coding",
+      "status": "scaffold",
+      "tags": [
+        "FA",
+        "VO",
+        "SALAPA"
+      ],
+      "keywords": [
+        "опции",
+        "fa",
+        "vo",
+        "салапа",
+        "кодирование опций",
+        "vehicle order"
+      ]
+    },
+    {
+      "id": "headlights-lci-binding",
+      "file": "jobs/headlights-lci-binding.json",
+      "title": "Фары / LCI retrofit — привязка",
+      "short": "Новые фары: кодирование и адаптации",
+      "category": "retrofit",
+      "status": "scaffold",
+      "tags": [
+        "headlights",
+        "LCI"
+      ],
+      "keywords": [
+        "фары",
+        "lci",
+        "retrofit фар",
+        "привязка фар",
+        "замена фар"
+      ]
+    },
+    {
+      "id": "registrations-propiski",
+      "file": "jobs/registrations-propiski.json",
+      "title": "Прописки / регистрации блоков",
+      "short": "Замена ЭБУ: регистрация в ISTA/E-Sys",
+      "category": "registration",
+      "status": "scaffold",
+      "tags": [
+        "прописки",
+        "ISTA"
+      ],
+      "keywords": [
+        "прописка",
+        "регистрация блока",
+        "замена блока",
+        "прописать эбу"
+      ]
+    },
+    {
+      "id": "generic-flashing",
+      "file": "jobs/generic-flashing.json",
+      "title": "Прошивка блока (TAL) — осторожно",
+      "short": "Обновление ПО ЭБУ через E-Sys",
+      "category": "flashing",
+      "status": "scaffold",
+      "tags": [
+        "TAL",
+        "flash",
+        "PSdZ"
+      ],
+      "keywords": [
+        "прошивка",
+        "flash",
+        "tal",
+        "обновить по",
+        "psdz full"
+      ]
+    }
+  ]
+}

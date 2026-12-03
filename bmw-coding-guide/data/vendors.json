@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-03",
+  "disclaimer": "Цены приблизительные, сверяйте на сайте перед оплатой. TokenMaster (старый сервис токенов) мёртв с ~июня 2022 — не покупайте «токены TokenMaster» у случайных продавцов. Пиратские сборки не рекомендуем.",
+  "vendors": [
+    {
+      "id": "esysultra-license",
+      "name": "ESysUltra (launcher)",
+      "status": "verified-active",
+      "url": "https://esysultra.com/",
+      "priceApprox": "~€110 lifetime (HWID, без VM) — сверяйте на сайте",
+      "what": "Программа-запускатель для E-Sys: понятные названия параметров, удобный старт. Сама по себе НЕ даёт подписанные NCD.",
+      "howToBuy": "1) Откройте esysultra.com\n2) Купите лицензию, оплатите\n3) Получите ключ активации на email\n4) Установите ESysUltra на тот же Windows-ПК, где стоит E-Sys\n5) Активируйте лицензию (привязка к железу ПК)",
+      "whatYouGet": "Установщик + лицензионный ключ",
+      "whereToPut": "Ставите как обычную программу Windows. E-Sys обычно лежит в C:\\EC-Apps\\ESG\\…, PSdZData — путь указывается в настройках."
+    },
+    {
+      "id": "esysultra-online",
+      "name": "ESysUltra Online Services (подписанные NCD / Secure Coding)",
+      "status": "verified-active",
+      "url": "https://os.esysultra.com/info",
+      "priceApprox": "1 credit = €1. SecureCoding (NCD2/3) ≈ 20 credits (~€20 / ~$22) стандарт; ≈15 credits со своим AOS-токеном. Берите с запасом 40–60€ на пару ECU.",
+      "what": "Онлайн-сервис: по вашей изменённой FA и списку блоков (SVT) выдаёт подписанные файлы .ncd, которые машина с Secure Coding примет.",
+      "howToBuy": "1) Откройте https://os.esysultra.com/ (или Buy credits с info-страницы)\n2) Купите credits → получите OnlineKey (логин ~10 символов) и PIN (6 цифр)\n3) Войдите на os.esysultra.com\n4) Выберите SecureCoding (NCD2/3)\n5) Загрузите файлы FA (уже с нужными опциями) и SVT Actual, укажите нужные ECU/CAFD\n6) Дождитесь результата (секунды–минуты)\n7) Скачайте полученные .ncd\nАльтернатива: тот же OnlineKey внутри приложения ESysUltra, если лицензия есть.",
+      "whatYouGet": "Файлы .ncd (по одному на CAFD блока). Оплата списывается только если хоть один NCD успешно получен.",
+      "whereToPut": "Сохраните в папку, например C:\\Data\\NCD\\VIN_дата\\ — HU.ncd, DKOMBI.ncd. В E-Sys потом: ПКМ по CAFD → New → NCD → указать этот файл."
+    },
+    {
+      "id": "esysmax",
+      "name": "E-Sys MAX (launcher)",
+      "status": "verified-active",
+      "url": "https://esysmax.com/",
+      "priceApprox": "~$39 / месяц, ~$59 / год, ~$99 lifetime (по сайту продавца)",
+      "what": "Другой launcher для E-Sys. Не обходит Secure Coding сам по себе — для подписанных NCD нужен отдельный сервис (например Online Services выше).",
+      "howToBuy": "Купите на esysmax.com, установите, активируйте. Запускайте E-Sys через MAX.",
+      "whatYouGet": "Лицензия + программа",
+      "whereToPut": "Установка Windows; путь к PSdZData задаёте в настройках."
+    },
+    {
+      "id": "carsoftz",
+      "name": "CarSoftz (библиотека загрузок E-Sys / PSdZData)",
+      "status": "commercial-uncertain-legitimacy",
+      "url": "https://carsoftz.com/product/download-lifetime-access",
+      "priceApprox": "Download Lifetime Access ≈ $39 (доступ к библиотеке файлов). Сами архивы PSdZData Full — десятки–100+ ГБ.",
+      "what": "Платный доступ к скачиванию пакетов E-Sys/PSdZData. Это коммерческий реселлер данных, не BMW AG. Покупайте осознанно.",
+      "howToBuy": "1) Купите Download Lifetime Access\n2) Войдите в аккаунт\n3) Найдите нужный PSdZData Lite или Full (версия не старше I-Step машины — лучше новее)\n4) Скачайте архив (нужен быстрый интернет и место на диске)",
+      "whatYouGet": "Ссылка/архив PSdZData или E-Sys",
+      "whereToPut": "Распакуйте (часто 7-Zip) на SSD, например D:\\psdzdata\\ или C:\\Data\\psdzdata\\. В E-Sys/launcher укажите этот путь. Full занимает очень много места."
+    },
+    {
+      "id": "tokenmaster-dead",
+      "name": "TokenMaster (устарело)",
+      "status": "dead",
+      "url": null,
+      "priceApprox": "—",
+      "what": "Старый сервис токенов для Launcher PRO. Официально не работает с ~июня 2022. Не платите за «lifetime TokenMaster token» у незнакомцев.",
+      "howToBuy": "Не покупать. Для новых машин (iDrive 8) используйте актуальный E-Sys 22.x–25.x + Online Services для NCD.",
+      "whatYouGet": "—",
+      "whereToPut": "—"
+    },
+    {
+      "id": "enet-cable",
+      "name": "Кабель ENET OBD",
+      "status": "generic-hardware",
+      "url": null,
+      "priceApprox": "обычно $15–40 за нормальный кабель; дешёвые без «wake» часто не видят машину",
+      "what": "Кабель OBD → Ethernet (или USB-Ethernet адаптер + ENET).",
+      "howToBuy": "Ищите ENET cable BMW с отзывами про работу на G-серии. Нужны пины пробуждения 3 и 8.",
+      "whatYouGet": "Кабель",
+      "whereToPut": "В машину: разъём OBD под рулём/слева. В ноут: Ethernet."
+    },
+    {
+      "id": "battery-maintainer",
+      "name": "Зарядное / battery maintainer",
+      "status": "generic-hardware",
+      "url": null,
+      "priceApprox": "$40–150 в зависимости от модели",
+      "what": "Держит напряжение АКБ ≥ ~12.6 В пока вы кодируете/шьёте.",
+      "howToBuy": "Любое нормальное зарядное в режиме поддержки 12В для авто.",
+      "whatYouGet": "Зарядное",
+      "whereToPut": "Клеммы АКБ (+/−), режим supply/maintain на время всей сессии."
+    },
+    {
+      "id": "fsc-maps",
+      "name": "FSC карт / активации функций (KAFAS, навигация)",
+      "status": "buy-carefully",
+      "url": null,
+      "priceApprox": "сильно зависит от AppID и продавца (десятки–сотни €); дилер — отдельно",
+      "what": "Код активации под ваш VIN. Для карт навигации и для функций камеры (полоса, лимиты) — разные FSC.",
+      "howToBuy": "Дилер BMW или известный платный FSC-сервис. Назовите VIN и нужный AppID. Не покупайте «универсальные» коды.",
+      "whatYouGet": "Обычно файл .fsc или код для импорта",
+      "whereToPut": "Импорт через E-Sys / ISTA / FSC-утилиту по инструкции продавца; бэкап кладите в C:\\Data\\FSC\\VIN\\"
+    }
+  ]
+}

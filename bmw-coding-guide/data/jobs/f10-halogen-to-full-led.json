@@ -1,0 +1,184 @@
+{
+  "id": "f10-halogen-to-full-led",
+  "title": "F10 — фары галоген/адаптив → Full LED (для новичка)",
+  "status": "ready",
+  "category": "lighting",
+  "locale": "ru",
+  "vehicle": {
+    "series": "F10 / F11",
+    "modelYear": "примерно 2011–2016 (pre-LCI и LCI)",
+    "market": "любой — сверяйте FA",
+    "system": "FRM + модули фар (LHM/TMS) + опции 522/524/552",
+    "goal": "Чтобы новые Full LED загорелись без ошибок, с правильным LWR/адаптивом"
+  },
+  "summary": "Вы поставили на F10 другие фары (часто с галогена или ксенона/адаптива на Full LED). Мало вкрутить фары: нужно сказать комплектации «теперь LED» (часто −522 +552), прописать FRM и модули света, иногда прошить модули, потом в ISTA сделать инициализацию/teach-in LED и выставить свет по стене. Важно: OEM adaptive LED и «неадаптивные» aftermarket LED кодируются по-разному. Если фары НЕ умеют adaptive/cornering — опцию 524 и параметры AHL часто нужно отключить, иначе ошибки «vertical aim / cornering».",
+  "codingVsFlash": {
+    "verdict": "Железо → FA/VO coding FRM+LHM → часто ISTA teach-in. Иногда flash TMS/LHM если нет CAFD.",
+    "coding": "Типично для OEM LED: в FA убрать 522 (xenon), добавить 552 (LED), сохранить 524 если фары реально adaptive. Code FRM и все модули фар. Для неадаптивных LED: убрать/не использовать 524; FDL: LWR_AHL_TYP=ohne, FLC_AKTIV=nicht_aktiv (частый рецепт community).",
+    "flash": "Если в модулях нет CAFD — Calculate TAL с FA (552, иногда дата ближе к LCI) и прошить только TMS/LHM, с HW-IDs from SVTactual.",
+    "mapsNote": null
+  },
+  "prerequisites": [
+    "Уже установленные фары + целые разъёмы/жгуты (иногда нужны доп. провода LIN/CAN — смотрите схему вашего комплекта)",
+    "ENET, E-Sys, PSdZData (Lite; Full если будет flash)",
+    "ISTA для teach-in / ошибок",
+    "Зарядное, ровная стена для регулировки света",
+    "Бэкап FA и .ncd FRM до любых Code"
+  ],
+  "purchases": [
+    {
+      "item": "Сами фары Full LED (OEM LCI adaptive или качественный комплект)",
+      "why": "От типа фар зависит кодирование: adaptive OEM vs «похоже на LED» aftermarket",
+      "where": "OEM разборка / проверенный продавец. Для aftermarket читайте, поддерживают ли AHL/LWR.",
+      "priceApprox": "от сотен до тысяч $ за пару — рынок б/у и новых разный",
+      "link": null,
+      "howToBuy": "Уточните: pre-LCI или LCI кузов, нужен ли adaptive. Сохраните чек/парт-номера.",
+      "whatYouGet": "Пара фар + модули (иногда отдельно)",
+      "whereToPutOnPc": "—"
+    },
+    {
+      "item": "FRM подходящий под LED/adaptive (если старый галогенный FRM орёт LIN/ошибками)",
+      "why": "Community: галогенный FRM иногда не тянет adaptive LED по LIN — помогает FRM с донора с adaptive/LED",
+      "where": "Разборка F10 с нужными опциями света",
+      "priceApprox": "б/у обычно умеренно; сверяйте парт-номер",
+      "link": null,
+      "howToBuy": "Сверьте парт-номер FRM в ETK/ISTA. После замены — прописка/coding FRM.",
+      "whatYouGet": "Блок FRM",
+      "whereToPutOnPc": "—"
+    },
+    {
+      "item": "E-Sys launcher + при необходимости PSdZData Full",
+      "why": "Coding/VO и возможный flash модулей",
+      "where": "ESysUltra / E-Sys MAX; Full — коммерческие библиотеки (напр. CarSoftz access ≈ $39)",
+      "priceApprox": "launcher ~€110 / ~$99; Full — много места на диске",
+      "link": "https://esysultra.com/",
+      "howToBuy": "Как в общем vendors.json",
+      "whatYouGet": "Софт",
+      "whereToPutOnPc": "PSdZData например D:\\psdzdata\\"
+    }
+  ],
+  "vinNotes": "VIN → год (10-й символ) и комплектация света с завода. Pre-LCI vs LCI важно для формы фар.",
+  "phases": [
+    {
+      "id": "prep",
+      "title": "Шаг 0. Что у вас за фары и что было с завода",
+      "intro": "Контекст: {{chassisDisplay}} {{yearDisplay}}.",
+      "steps": [
+        {
+          "id": "prep-type",
+          "title": "Запишите: были галоген / xenon / adaptive? Ставите OEM adaptive LED или aftermarket без AHL?",
+          "detail": "Это развилка кодирования.\nA) OEM-подобные adaptive LED → обычно FA 552 (+524 если надо), code всех модулей, ISTA LED init.\nB) Неадаптивные LED → часто убирают ошибки через FDL (LWR_AHL_TYP=ohne, FLC_AKTIV=nicht_aktiv), 524 не оставляют.",
+          "uncertain": true,
+          "uncertainNote": "Если не знаете тип — откройте инструкцию продавца фар или фото модулей."
+        },
+        {
+          "id": "prep-backup",
+          "title": "E-Sys: Read FA + Read Coding Data FRM (и модулей света, если видны) → сохранить",
+          "detail": "C:\\Data\\Backup\\F10_VIN\\lights\\\nВыпишите из FA: есть ли 522, 524, 552, 5AC (дальний ассистент)."
+        },
+        {
+          "id": "prep-power",
+          "title": "Зарядное + ENET + зажигание ON",
+          "detail": "Как всегда для кодирования. Перед ISTA teach-in лучше полный заряд."
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "title": "Шаг 1. Железо уже стоит — проверьте связь",
+      "intro": "Если фары ещё не стоят — сначала механика/жгут по мануалу комплекта, потом софт.",
+      "steps": [
+        {
+          "id": "hw-ista-see",
+          "title": "ISTA: видны ли модули левой/правой фары? Какие ошибки?",
+          "detail": "Сделайте Vehicle test. Запишите коды: LIN, coding implausible, vertical aim, cornering…\nЕсли модулей не видно — сначала проводка/питание/FRM, не FA."
+        }
+      ]
+    },
+    {
+      "id": "fa-code",
+      "title": "Шаг 2. FA и кодирование (путь A — OEM Full LED)",
+      "intro": "Для настоящих adaptive LED / LCI LED.",
+      "steps": [
+        {
+          "id": "fa-552",
+          "title": "Edit FA: уберите 522 (Xenon), добавьте 552 (LED). 524 оставьте только если фары adaptive",
+          "detail": "Save FA_LED.xml. Activate FA в Coding.\nМногие гайды для полного OEM LED потом пишут FA в авто — делайте это только когда модули уже отвечают. Новичкам: сначала Load/Activate и Code; Write FA — когда уверены.",
+          "uncertain": true,
+          "uncertainNote": "Точный набор опций сверьте с донором LED той же серии."
+        },
+        {
+          "id": "code-modules",
+          "title": "Code: FRM + все модули фар (LHM/TMS слева/справа, иногда STM)",
+          "detail": "Read (ECU). По одному: правой кнопкой → Code.\nЕсли CAFD нет — сначала Detect CAF for SWE / inject CAFD, либо flash (шаг 3).\nПосле coding — Clear faults в ISTA."
+        },
+        {
+          "id": "ista-teach",
+          "title": "ISTA: процедура инициализации / teach-in LED headlight",
+          "detail": "Найдете сервисную функцию вроде LED headlight initialization / teach-in.\nПройдите мастер до конца. Потом снова тест ошибок."
+        }
+      ]
+    },
+    {
+      "id": "fdl-nonadaptive",
+      "title": "Шаг 2B. Если фары НЕ adaptive (частый aftermarket)",
+      "intro": "Когда лезут vertical aim / cornering / adaptive malfunction.",
+      "steps": [
+        {
+          "id": "fdl-ahl",
+          "title": "В FRM (FDL, нужен launcher): LWR_AHL_TYP = ohne; FLC_AKTIV = nicht_aktiv",
+          "detail": "Сделайте бэкап .ncd FRM.\nОткройте FDL FRM → найдите параметры (названия могут чуть отличаться) → выставьте как выше → Code FDL / выполните запись как учит ваш launcher.\nЧастый совет community: для таких фар VO-снятие 524 иногда оставляет vertical aim — лечит именно FDL.\nНе отключайте всё подряд «на удачу».",
+          "uncertain": true,
+          "uncertainNote": "Имена параметров сверьте в вашем CAFD; при сомнении — откат заводским .ncd."
+        }
+      ]
+    },
+    {
+      "id": "flash",
+      "title": "Шаг 3. Если модули без CAFD — точечный flash",
+      "intro": "Только когда coding не к чему привязать.",
+      "steps": [
+        {
+          "id": "flash-tal",
+          "title": "FA с 552 (иногда дата ближе к LCI) → SVT Target → TAL только TMS/LHM → HW-IDs from SVTactual",
+          "detail": "Не шьйте весь авто. Maintainer обязателен. После flash — снова Code модулей и ISTA teach-in.",
+          "warning": "Brick risk на модулях света."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": "Шаг 4. Регулировка луча и приёмка",
+      "intro": null,
+      "steps": [
+        {
+          "id": "aim-wall",
+          "title": "Выставьте свет по стене / на стенде (LWR)",
+          "detail": "Ровный пол, правильная нагрузка, метки по мануалу. После замены фар это обязательно — иначе слепите встречку.",
+          "warning": "Небезопасный луч на дороге = риск ДТП и претензий."
+        },
+        {
+          "id": "aim-check",
+          "title": "Проверьте ближний/дальний/DRL/поворотники, нет ли CCM",
+          "detail": "Если поворотник орёт — проверьте side marker LED coding / warm-cold monitoring в FRM (отдельная мелочь)."
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    { "title": "Оставили 522 вместе с 552", "detail": "Конфликт типа света." },
+    { "title": "Галогенный FRM на adaptive LED", "detail": "LIN/ошибки — меняют FRM на подходящий." },
+    { "title": "Не сделали teach-in", "detail": "Ошибки initialization." },
+    { "title": "Не выставили луч", "detail": "Опасно на дороге." }
+  ],
+  "openQuestions": [
+    "Pre-LCI или LCI кузов?",
+    "OEM adaptive LED или aftermarket?",
+    "Какие опции 522/524/552 сейчас в FA?",
+    "FRM родной или уже меняли?"
+  ],
+  "references": [
+    { "title": "F10 LED Adaptive retrofit discussion", "url": "https://f10.5post.com/forums/showthread.php?t=1788371" },
+    { "title": "Non-adaptive LED FDL notes (vertical aim)", "url": "https://www.bimmerfest.com/threads/help-with-headlamp-vertical-aim-control-malfunction-needed-after-retrofit.928884/" }
+  ]
+}
