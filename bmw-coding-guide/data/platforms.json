@@ -1,95 +1,463 @@
 {
   "vinYearCodes": {
-    "A": 2010, "B": 2011, "C": 2012, "D": 2013, "E": 2014, "F": 2015,
-    "G": 2016, "H": 2017, "J": 2018, "K": 2019, "L": 2020, "M": 2021,
-    "N": 2022, "P": 2023, "R": 2024, "S": 2025, "T": 2026
+    "A": 2010,
+    "B": 2011,
+    "C": 2012,
+    "D": 2013,
+    "E": 2014,
+    "F": 2015,
+    "G": 2016,
+    "H": 2017,
+    "J": 2018,
+    "K": 2019,
+    "L": 2020,
+    "M": 2021,
+    "N": 2022,
+    "P": 2023,
+    "R": 2024,
+    "S": 2025,
+    "T": 2026
   },
   "aliases": {
-    "m3": { "chassis": ["F80", "F82"], "note": "F80 седан / F82 купе; до LCI ~2014–2018, LCI с ~2018" },
-    "m4": { "chassis": ["F82", "F83"], "note": "F82 купе / F83 кабрио" },
-    "f80": { "chassis": ["F80"], "note": "M3 седан F80" },
-    "f82": { "chassis": ["F82"], "note": "M4 / M3 купе F82" },
-    "f83": { "chassis": ["F83"], "note": "M4 кабрио F83" },
-    "f8x": { "chassis": ["F80", "F82", "F83"], "note": "Семейство F8x M3/M4" },
-    "f10": { "chassis": ["F10"], "note": "5 Series F10 (вкл. pre-LCI / LCI)" },
-    "f11": { "chassis": ["F11"], "note": "5 Series Touring F11" },
-    "f30": { "chassis": ["F30"], "note": "3 Series F30" },
-    "g42": { "chassis": ["G42"], "note": "2 Series Coupé G42" },
-    "g20": { "chassis": ["G20"], "note": "3 Series G20" },
-    "g80": { "chassis": ["G80"], "note": "M3 G80" },
-    "g82": { "chassis": ["G82"], "note": "M4 G82" },
-    "m240": { "chassis": ["G42"], "note": "M240i на G42" },
-    "m2": { "chassis": ["F87", "G87"], "note": "Уточните год: F87 или G87" }
+    "m3": {
+      "chassis": [
+        "F80",
+        "F82"
+      ],
+      "note": "F80 седан / F82 купе; до LCI ~2014–2018, LCI с ~2018"
+    },
+    "m4": {
+      "chassis": [
+        "F82",
+        "F83"
+      ],
+      "note": "F82 купе / F83 кабрио"
+    },
+    "f80": {
+      "chassis": [
+        "F80"
+      ],
+      "note": "M3 седан F80"
+    },
+    "f82": {
+      "chassis": [
+        "F82"
+      ],
+      "note": "M4 / M3 купе F82"
+    },
+    "f83": {
+      "chassis": [
+        "F83"
+      ],
+      "note": "M4 кабрио F83"
+    },
+    "f8x": {
+      "chassis": [
+        "F80",
+        "F82",
+        "F83"
+      ],
+      "note": "Семейство F8x M3/M4"
+    },
+    "f10": {
+      "chassis": [
+        "F10"
+      ],
+      "note": "5 Series F10 (вкл. pre-LCI / LCI)"
+    },
+    "f11": {
+      "chassis": [
+        "F11"
+      ],
+      "note": "5 Series Touring F11"
+    },
+    "f30": {
+      "chassis": [
+        "F30"
+      ],
+      "note": "3 Series F30"
+    },
+    "g42": {
+      "chassis": [
+        "G42"
+      ],
+      "note": "2 Series Coupé G42"
+    },
+    "g20": {
+      "chassis": [
+        "G20"
+      ],
+      "note": "3 Series G20"
+    },
+    "g80": {
+      "chassis": [
+        "G80"
+      ],
+      "note": "M3 G80"
+    },
+    "g82": {
+      "chassis": [
+        "G82"
+      ],
+      "note": "M4 G82"
+    },
+    "m240": {
+      "chassis": [
+        "G42"
+      ],
+      "note": "M240i на G42"
+    },
+    "m2": {
+      "chassis": [
+        "F87",
+        "G87"
+      ],
+      "note": "Уточните год: F87 или G87"
+    },
+    "ф30": {
+      "chassis": [
+        "F30"
+      ],
+      "note": "кириллица ф30 = F30"
+    },
+    "ф10": {
+      "chassis": [
+        "F10"
+      ],
+      "note": "кириллица ф10 = F10"
+    },
+    "ф20": {
+      "chassis": [
+        "F20"
+      ],
+      "note": "кириллица ф20 = F20"
+    },
+    "f20": {
+      "chassis": [
+        "F20"
+      ],
+      "note": "1 Series F20"
+    },
+    "f21": {
+      "chassis": [
+        "F21"
+      ],
+      "note": "1 Series F21"
+    },
+    "f22": {
+      "chassis": [
+        "F22"
+      ],
+      "note": "2 Series Coupé F22"
+    },
+    "f31": {
+      "chassis": [
+        "F31"
+      ],
+      "note": "3 Series Touring F31"
+    },
+    "f32": {
+      "chassis": [
+        "F32"
+      ],
+      "note": "4 Series Coupé F32"
+    },
+    "f33": {
+      "chassis": [
+        "F33"
+      ],
+      "note": "4 Series Cabrio F33"
+    },
+    "f34": {
+      "chassis": [
+        "F34"
+      ],
+      "note": "3 Series GT F34"
+    },
+    "f36": {
+      "chassis": [
+        "F36"
+      ],
+      "note": "4 Series Gran Coupé F36"
+    },
+    "f3x": {
+      "chassis": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F36"
+      ],
+      "note": "Семейство F3x"
+    },
+    "тройк": {
+      "chassis": [
+        "F30",
+        "F31",
+        "F34"
+      ],
+      "note": "разговорно «тройка» F3x — уточните кузов"
+    }
   },
   "intents": [
     {
       "id": "russian_language",
-      "jobIds": ["g42-2023-us-russian-language", "f8x-2015-2018-russian-language"],
-      "patterns": ["русск", "russian", "язык", "русиф", "6ud", "language"]
+      "jobIds": [
+        "g42-2023-us-russian-language",
+        "f8x-2015-2018-russian-language"
+      ],
+      "patterns": [
+        "русск",
+        "russian",
+        "язык",
+        "русиф",
+        "6ud",
+        "language"
+      ]
     },
     {
       "id": "headlights_led",
-      "jobIds": ["f10-halogen-to-full-led", "laser-led-headlight-coding", "headlights-lci-binding"],
-      "patterns": ["фар", "full led", "full-led", "led", "xenon", "ксенон", "галоген", "halogen", "lwr", "ahl", "adaptive light"]
+      "jobIds": [
+        "f30-halogen-to-led",
+        "f10-halogen-to-full-led",
+        "laser-led-headlight-coding",
+        "headlights-lci-binding"
+      ],
+      "patterns": [
+        "фар",
+        "full led",
+        "full-led",
+        "led",
+        "xenon",
+        "ксенон",
+        "галоген",
+        "halogen",
+        "lwr",
+        "ahl",
+        "adaptive light",
+        "прошить фар",
+        "прошивка фар",
+        "дооснащение фар",
+        "ретрофит фар"
+      ]
     },
     {
       "id": "adas_radar",
-      "jobIds": ["g42-adas-radar-lane-keep"],
-      "patterns": ["радар", "acc", "kafas", "полос", "lane", "круиз", "adas", "5au", "5df", "удержание"]
+      "jobIds": [
+        "g42-adas-radar-lane-keep"
+      ],
+      "patterns": [
+        "радар",
+        "acc",
+        "kafas",
+        "полос",
+        "lane",
+        "круиз",
+        "adas",
+        "5au",
+        "5df",
+        "удержание"
+      ]
     },
     {
       "id": "battery",
-      "jobIds": ["battery-registration"],
-      "patterns": ["акб", "аккумулятор", "батаре", "battery"]
+      "jobIds": [
+        "battery-registration"
+      ],
+      "patterns": [
+        "акб",
+        "аккумулятор",
+        "батаре",
+        "battery"
+      ]
     },
     {
       "id": "injectors",
-      "jobIds": ["injectors-coding"],
-      "patterns": ["форсун", "инжектор", "injector"]
+      "jobIds": [
+        "injectors-coding"
+      ],
+      "patterns": [
+        "форсун",
+        "инжектор",
+        "injector"
+      ]
     },
     {
       "id": "carplay",
-      "jobIds": ["apple-carplay-enable"],
-      "patterns": ["carplay", "карплей", "эппл", "android auto"]
+      "jobIds": [
+        "apple-carplay-enable"
+      ],
+      "patterns": [
+        "carplay",
+        "карплей",
+        "эппл",
+        "android auto"
+      ]
     },
     {
       "id": "maps",
-      "jobIds": ["maps-fsc"],
-      "patterns": ["карт", "навигац", "fsc", "maps"]
+      "jobIds": [
+        "maps-fsc"
+      ],
+      "patterns": [
+        "карт",
+        "навигац",
+        "fsc",
+        "maps"
+      ]
     },
     {
       "id": "keys",
-      "jobIds": ["bdc-keys"],
-      "patterns": ["ключ", "keys", "bdc key"]
+      "jobIds": [
+        "bdc-keys"
+      ],
+      "patterns": [
+        "ключ",
+        "keys",
+        "bdc key"
+      ]
     },
     {
       "id": "propiska",
-      "jobIds": ["registrations-propiski"],
-      "patterns": ["прописк", "регистрац блока", "замен.*блок"]
+      "jobIds": [
+        "registrations-propiski"
+      ],
+      "patterns": [
+        "прописк",
+        "регистрац блока",
+        "замен.*блок"
+      ]
     },
     {
       "id": "flash",
-      "jobIds": ["generic-flashing"],
-      "patterns": ["прошив", "flash", "tal"]
+      "jobIds": [
+        "generic-flashing"
+      ],
+      "patterns": [
+        "прошив",
+        "flash",
+        "tal"
+      ]
     },
     {
       "id": "video",
-      "jobIds": ["video-in-motion"],
-      "patterns": ["видео", "video in motion", "на ходу"]
+      "jobIds": [
+        "video-in-motion"
+      ],
+      "patterns": [
+        "видео",
+        "video in motion",
+        "на ходу"
+      ]
     },
     {
       "id": "start_stop",
-      "jobIds": ["start-stop-disable"],
-      "patterns": ["start.?stop", "старт.?стоп", "msa"]
+      "jobIds": [
+        "start-stop-disable"
+      ],
+      "patterns": [
+        "start.?stop",
+        "старт.?стоп",
+        "msa"
+      ]
     }
   ],
   "jobPlatformHints": {
-    "g42-2023-us-russian-language": { "chassis": ["G42"], "years": [2021, 2022, 2023, 2024, 2025] },
-    "f8x-2015-2018-russian-language": { "chassis": ["F80", "F82", "F83", "F87"], "years": [2014, 2015, 2016, 2017, 2018, 2019, 2020] },
-    "f10-halogen-to-full-led": { "chassis": ["F10", "F11"], "years": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017] },
-    "g42-adas-radar-lane-keep": { "chassis": ["G42", "G20", "G80", "G82"], "years": [2020, 2021, 2022, 2023, 2024, 2025] },
-    "laser-led-headlight-coding": { "chassis": [], "years": [] },
-    "headlights-lci-binding": { "chassis": [], "years": [] }
+    "g42-2023-us-russian-language": {
+      "chassis": [
+        "G42"
+      ],
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    "f8x-2015-2018-russian-language": {
+      "chassis": [
+        "F80",
+        "F82",
+        "F83",
+        "F87"
+      ],
+      "years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ]
+    },
+    "f10-halogen-to-full-led": {
+      "chassis": [
+        "F10",
+        "F11"
+      ],
+      "years": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017
+      ]
+    },
+    "g42-adas-radar-lane-keep": {
+      "chassis": [
+        "G42",
+        "G20",
+        "G80",
+        "G82"
+      ],
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ]
+    },
+    "laser-led-headlight-coding": {
+      "chassis": [],
+      "years": []
+    },
+    "headlights-lci-binding": {
+      "chassis": [],
+      "years": []
+    },
+    "f30-halogen-to-led": {
+      "chassis": [
+        "F30",
+        "F31",
+        "F32",
+        "F33",
+        "F34",
+        "F36",
+        "F20",
+        "F21",
+        "F22"
+      ],
+      "years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ]
+    }
   },
   "intentLabels": {
     "russian_language": "Русский язык / русификация",
@@ -106,39 +474,163 @@
     "start_stop": "Start-Stop"
   },
   "vinWmiHints": {
-    "WBA": { "production": "DE", "note": "WMI WBA — производство часто DE; рынок продаж по VIN надёжно не читается" },
-    "WBS": { "production": "DE", "note": "WMI WBS — часто M-серия / DE" },
-    "WBY": { "production": "DE", "note": "WMI WBY — часто i-модели / DE" },
-    "5UX": { "production": "US", "note": "WMI 5UX — сборка США (не всегда = рынок US)" },
-    "5YM": { "production": "US", "note": "WMI 5YM — сборка США" },
-    "WBX": { "production": "DE", "note": "WMI WBX" }
+    "WBA": {
+      "production": "DE",
+      "note": "WMI WBA — производство часто DE; рынок продаж по VIN надёжно не читается"
+    },
+    "WBS": {
+      "production": "DE",
+      "note": "WMI WBS — часто M-серия / DE"
+    },
+    "WBY": {
+      "production": "DE",
+      "note": "WMI WBY — часто i-модели / DE"
+    },
+    "5UX": {
+      "production": "US",
+      "note": "WMI 5UX — сборка США (не всегда = рынок US)"
+    },
+    "5YM": {
+      "production": "US",
+      "note": "WMI 5YM — сборка США"
+    },
+    "WBX": {
+      "production": "DE",
+      "note": "WMI WBX"
+    }
   },
   "ecuHints": [
     {
-      "when": { "intents": ["russian_language"], "chassisAny": ["F80", "F82", "F83"], "years": [2014, 2015, 2016, 2017, 2018, 2019] },
+      "when": {
+        "intents": [
+          "russian_language"
+        ],
+        "chassisAny": [
+          "F80",
+          "F82",
+          "F83"
+        ],
+        "years": [
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019
+        ]
+      },
       "text": "Обычно экран HU_NBT или HU_NBT2 + приборка KOMBI. На NBT Evo возможен region/VO lock."
     },
     {
-      "when": { "intents": ["russian_language"], "chassisAny": ["G42", "G20", "G80", "G82"], "years": [2021, 2022, 2023, 2024, 2025] },
+      "when": {
+        "intents": [
+          "russian_language"
+        ],
+        "chassisAny": [
+          "G42",
+          "G20",
+          "G80",
+          "G82"
+        ],
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
       "text": "Обычно HU_MGU / HU_MGU2 (iDrive 8) + DKOMBI. Часто нужен Secure Coding (.ncd)."
     },
     {
-      "when": { "intents": ["headlights_led"], "chassisAny": ["F10", "F11"] },
+      "when": {
+        "intents": [
+          "headlights_led"
+        ],
+        "chassisAny": [
+          "F10",
+          "F11"
+        ]
+      },
       "text": "Типично FRM + модули LHM/TMS фар; опции 522/524/552; потом ISTA teach-in."
     },
     {
-      "when": { "intents": ["adas_radar"], "chassisAny": ["G42", "G20", "G80"] },
+      "when": {
+        "intents": [
+          "adas_radar"
+        ],
+        "chassisAny": [
+          "G42",
+          "G20",
+          "G80"
+        ]
+      },
       "text": "Радар спереди (FRR/MRR) + камера KAFAS; калибровка в ISTA обязательна."
+    },
+    {
+      "when": {
+        "intents": [
+          "headlights_led"
+        ],
+        "chassisAny": [
+          "F30",
+          "F31",
+          "F32",
+          "F33",
+          "F34",
+          "F36"
+        ]
+      },
+      "text": "F30/F3x: обычно FRM/FEM_BODY + модули FLE/LHM/TMS; FA 522/524 → 552 или 5A2; часто flash модулей + ISTA learning."
     }
   ],
   "clarifyChips": {
     "chassis": [
-      { "label": "M3/M4 F8x", "append": " F80 M3" },
-      { "label": "F10 пятёрка", "append": " F10" },
-      { "label": "G42 / M240", "append": " G42" },
-      { "label": "G20 тройка", "append": " G20" },
-      { "label": "F30", "append": " F30" }
+      {
+        "label": "F32 четвёрка",
+        "append": " F32"
+      },
+      {
+        "label": "F20 единичка",
+        "append": " F20"
+      },
+      {
+        "label": "F30 тройка",
+        "append": " F30"
+      },
+      {
+        "label": "M3/M4 F8x",
+        "append": " F80 M3"
+      },
+      {
+        "label": "F10 пятёрка",
+        "append": " F10"
+      },
+      {
+        "label": "G42 / M240",
+        "append": " G42"
+      },
+      {
+        "label": "G20 тройка",
+        "append": " G20"
+      },
+      {
+        "label": "F30",
+        "append": " F30"
+      }
     ],
-    "years": [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    "years": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
   }
 }

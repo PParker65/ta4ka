@@ -55,19 +55,34 @@ export function intentLabel(id, platforms) {
   return platforms.intentLabels?.[id] || id;
 }
 
-export function parseQuery(rawQuery, vin, platforms) {
-  const q = (rawQuery || "")
+/** Только коды кузова: «ф30»→«f30», «г42»→«g42». Не трогаем остальной русский текст. */
+export function latinizeChassisText(s) {
+  return String(s || "")
     .toLowerCase()
     .replace(/ё/g, "е")
-    .replace(/[«»"'`]/g, " ")
-    .trim();
+    .replace(/(^|[^a-zа-я0-9])([ффfгgуu])(\d{2})(?=[^a-zа-я0-9]|$)/gi, (_, pre, letter, digits) => {
+      const map = { ф: "f", f: "f", г: "g", g: "g", у: "u", u: "u" };
+      const L = map[letter.toLowerCase()] || letter.toLowerCase();
+      return `${pre}${L}${digits}`;
+    });
+}
+
+export function parseQuery(rawQuery, vin, platforms) {
+  const q = latinizeChassisText(
+    (rawQuery || "")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/[«»"'`]/g, " ")
+      .trim()
+  );
 
   const chassis = new Set();
   const chassisNotes = [];
   const aliases = platforms.aliases || {};
 
   for (const [key, meta] of Object.entries(aliases)) {
-    const re = new RegExp(`(^|[^a-z0-9])${key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "i");
+    const keyL = latinizeChassisText(key);
+    const re = new RegExp(`(^|[^a-z0-9])${keyL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`, "i");
     if (re.test(q)) {
       (meta.chassis || []).forEach((c) => chassis.add(c));
       if (meta.note) chassisNotes.push(meta.note);
@@ -98,7 +113,7 @@ export function parseQuery(rawQuery, vin, platforms) {
     /* keep null — production ≠ sales */
   }
 
-  const intents = [];
+  let intents = [];
   for (const intent of platforms.intents || []) {
     if ((intent.patterns || []).some((p) => new RegExp(p, "i").test(q))) {
       intents.push(intent.id);
@@ -108,8 +123,12 @@ export function parseQuery(rawQuery, vin, platforms) {
   if (/полн\w*\s*led|full\s*led|галоген|halogen|ксенон|xenon/.test(q) && /фар/.test(q)) {
     if (!intents.includes("headlights_led")) intents.push("headlights_led");
   }
-  if (/поменял|заменил|retrofit|ретрофит/.test(q) && /фар/.test(q)) {
+  if (/поменял|заменил|retrofit|ретрофит|прошить|прошивка|дооснащ/.test(q) && /фар/.test(q)) {
     if (!intents.includes("headlights_led")) intents.push("headlights_led");
+  }
+  // «прошить фары» — это headlights, не generic flash-TAL всего авто
+  if (intents.includes("headlights_led") && /фар/.test(q)) {
+    intents = intents.filter((i) => i !== "flash");
   }
 
   const missing = [];
@@ -156,10 +175,14 @@ function scoreJob(jobEntry, parsed, platforms) {
     else if (idx > 0) score += 35 - idx * 5;
   }
 
+  // Chassis from the query MUST win over fuzzy intent ranking (F30 ≠ F10).
   if (parsed.chassis.length && hints.chassis?.length) {
     const hit = parsed.chassis.some((c) => hints.chassis.includes(c));
-    if (hit) score += 40;
-    else score -= 15;
+    if (hit) score += 100;
+    else return -10000; // hard reject wrong platform
+  } else if (parsed.chassis.length && !(hints.chassis && hints.chassis.length)) {
+    // Generic / scaffold without platform hints loses when user named a chassis
+    score -= 35;
   }
 
   if (parsed.year && hints.years?.length) {
@@ -172,6 +195,10 @@ function scoreJob(jobEntry, parsed, platforms) {
   for (const intent of parsed.intents) {
     if (hay.includes(intent.split("_")[0])) score += 3;
   }
+  // Prefer job title/keywords that literally mention the chassis code
+  for (const c of parsed.chassis) {
+    if (hay.includes(c.toLowerCase())) score += 40;
+  }
   if (jobEntry.status === "ready") score += 8;
 
   return score;
@@ -179,10 +206,20 @@ function scoreJob(jobEntry, parsed, platforms) {
 
 export function rankJobs(catalog, parsed, platforms) {
   const jobs = catalog.jobs || [];
-  const ranked = jobs
+  let ranked = jobs
     .map((j) => ({ job: j, score: scoreJob(j, parsed, platforms) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score);
+
+  // If chassis known, never keep hard-rejected (already filtered). Prefer chassis-compatible only.
+  if (parsed.chassis.length) {
+    const compatible = ranked.filter((x) => {
+      const hints = platforms.jobPlatformHints?.[x.job.id];
+      if (!hints?.chassis?.length) return true; // keep generics behind
+      return parsed.chassis.some((c) => hints.chassis.includes(c));
+    });
+    if (compatible.length) ranked = compatible;
+  }
 
   if (!ranked.length && parsed.intents.length) {
     for (const intentId of parsed.intents) {

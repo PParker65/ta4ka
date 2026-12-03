@@ -1,0 +1,171 @@
+{
+  "id": "f30-halogen-to-led",
+  "title": "F30 — фары галоген/ксенон → LED (прошивка/кодирование)",
+  "status": "ready",
+  "category": "lighting",
+  "locale": "ru",
+  "vehicle": {
+    "series": "F30 / F31 / F34 (и близкие F3x)",
+    "modelYear": "примерно 2012–2019 (pre-LCI и LCI)",
+    "market": "любой — сверяйте FA",
+    "system": "FRM / FEM_BODY + модули фар (FLE/LHM/TMS)",
+    "goal": "Заставить новые LED фары работать: FA → coding/flash модулей → ISTA обучение → регулировка"
+  },
+  "summary": "Для F30 (тройка) путь другой, чем у F10. Сначала в комплектации убирают старый свет (часто 522 xenon / 524 adaptive), ставят LED-опцию (552 adaptive LED или 5A2/5A4 non-adaptive — СВЕРЯЙТЕ). Важно: многие мастера кодируют FA+FRM/FEM ДО того, как воткнуть разъёмы LED — иначе риск сжечь фары сигналами «под ксенон». Потом прошивают/кодируют модули в фарах, в ISTA делают auto-learning / teach-in, чистят ошибки, выставляют луч.",
+  "codingVsFlash": {
+    "verdict": "Почти всегда и coding, и часто flash модулей фар. Плюс ISTA обучение.",
+    "coding": "FA: −522/−524 (если были) +552 или +5A2/5A4. Code FRM/FEM_BODY и модули фар. Иногда меняют Zeitkriterium (дату в FA) ближе к LCI (~07/15) только в рабочей копии — с осторожностью.",
+    "flash": "Модули FLE/LHM/TMS часто нужно прошить (TAL) под I-Step, затем VO-code. Не шьйте весь авто.",
+    "mapsNote": null
+  },
+  "prerequisites": [
+    "Ноутбук Windows, ENET, E-Sys, PSdZData (Lite; Full если flash)",
+    "ISTA для обучения LED и очистки ошибок",
+    "Зарядное на АКБ",
+    "Бэкап FA и .ncd FRM/FEM до любых записей",
+    "Понимание: какие фары ставите — OEM adaptive LED или aftermarket"
+  ],
+  "purchases": [
+    {
+      "item": "LED фары под F30 (OEM LCI / качественный комплект) + жгут при необходимости",
+      "why": "От типа (552 vs 5A2) зависит кодирование и проводка",
+      "where": "OEM разборка / проверенный продавец. Уточните pre-LCI vs LCI кузов.",
+      "priceApprox": "от сотен до тысяч $ за пару",
+      "link": null,
+      "howToBuy": "Назовите VIN/год F30 и нужен ли adaptive. Сохраните парт-номера модулей.",
+      "whatYouGet": "Пара фар / модули",
+      "whereToPutOnPc": "—"
+    },
+    {
+      "item": "E-Sys launcher + при flash — PSdZData Full",
+      "why": "Coding FA/FRM и прошивка модулей фар",
+      "where": "ESysUltra https://esysultra.com/ (~€110) или E-Sys MAX (~$99). Full — коммерческие библиотеки (напр. CarSoftz access ≈ $39). TokenMaster мёртв.",
+      "priceApprox": "launcher ~€110 / ~$99; Full — много ГБ на диске",
+      "link": "https://esysultra.com/",
+      "howToBuy": "Купите → установите → укажите путь к PSdZData",
+      "whatYouGet": "Софт / архив данных",
+      "whereToPutOnPc": "PSdZData например D:\\psdzdata\\"
+    }
+  ],
+  "vinNotes": "VIN → год (10-й символ). Pre-LCI vs LCI важно для формы фар и даты в FA.",
+  "phases": [
+    {
+      "id": "prep",
+      "title": "Шаг 0. Подготовка (это F30, не F10)",
+      "intro": "Контекст: {{chassisDisplay}} {{yearDisplay}}. Чеклист именно для тройки F3x.",
+      "steps": [
+        {
+          "id": "prep-type",
+          "title": "Запишите: были галоген / xenon / adaptive? Ставите 552 adaptive LED или 5A2 non-adaptive?",
+          "detail": "A) OEM-подобные adaptive LED → часто −522/−524 +552, code FRM/FEM + модули, flash при необходимости, ISTA learning.\nB) Non-adaptive LED → часто 5A2/5A4; adaptive-ошибки потом гасят FDL (LWR_AHL_TYP=ohne и т.п.).\nНе копируйте чеклист F10 один в один.",
+          "uncertain": true,
+          "uncertainNote": "Точный SALAPA смотрите в своей FA и у продавца фар."
+        },
+        {
+          "id": "prep-backup",
+          "title": "E-Sys: Read FA + Read Coding Data FRM/FEM → сохранить в C:\\Data\\Backup\\F30_VIN\\lights\\",
+          "detail": "Выпишите 522 / 524 / 552 / 5A2 если есть. Read (ECU) — видны ли модули фар."
+        },
+        {
+          "id": "prep-warn-plug",
+          "title": "Правило безопасности: не включайте LED в разъём, пока FA+FRM/FEM не под LED",
+          "detail": "Community-предупреждение: FRM шлёт сигналы «как для старого типа света». Сначала правка FA и Code FRM/FEM, потом подключение LED, потом flash/code модулей фар.",
+          "warning": "Иначе можно сжечь дорогие фары."
+        }
+      ]
+    },
+    {
+      "id": "fa-code",
+      "title": "Шаг 1. FA и кодирование кузова",
+      "intro": null,
+      "steps": [
+        {
+          "id": "fa-edit",
+          "title": "Edit FA: уберите 522 (и 524 если нужно), добавьте 552 или 5A2/5A4",
+          "detail": "Сохраните FA_LED_F30.xml. Activate FA.\nОпционально (только если гайды/донор требуют): Zeitkriterium ≈ 0715 (LCI) в рабочей FA — не путайте с записью всего подряд; сверяйте по VIN.",
+          "uncertain": true,
+          "uncertainNote": "552 vs 5A2 — не угадывайте: смотрите тип фар."
+        },
+        {
+          "id": "code-frm",
+          "title": "Code FRM или FEM_BODY (как называется блок в вашем SVT)",
+          "detail": "Правой кнопкой → Code. Дождитесь конца. Ошибки пока могут остаться — это нормально до flash/обучения модулей."
+        }
+      ]
+    },
+    {
+      "id": "flash-modules",
+      "title": "Шаг 2. Подключить фары → flash/code модулей",
+      "intro": "После того как кузов закодирован под LED.",
+      "steps": [
+        {
+          "id": "plug-led",
+          "title": "Подключите разъёмы LED, зажигание ON, проверьте что модули видны в Read (ECU) / ISTA",
+          "detail": "Если модулей нет — проводка/LIN/CAN/питание, не «ещё раз Code всего авто»."
+        },
+        {
+          "id": "flash-fle",
+          "title": "При необходимости: TAL только на модули фар (FLE/LHM/TMS), HW-IDs from SVTactual",
+          "detail": "PSdZData Full, maintainer, фильтр TAL. Затем VO-code каждого модуля фар.",
+          "warning": "Brick risk на модулях света при обрыве питания."
+        },
+        {
+          "id": "code-fle",
+          "title": "Code все модули фар по одному",
+          "detail": "После успешного Code ближний/DRL могут ожить частично; адаптив/поворотники часто доживают после ISTA."
+        }
+      ]
+    },
+    {
+      "id": "ista",
+      "title": "Шаг 3. ISTA обучение и ошибки",
+      "intro": null,
+      "steps": [
+        {
+          "id": "ista-learn",
+          "title": "ISTA: диагностика → план/сервис обучения LED (auto-learning / initialization)",
+          "detail": "Пройдите мастер (~десятки секунд). Снова тест, сотрите ошибки."
+        },
+        {
+          "id": "fdl-fallback",
+          "title": "Если non-adaptive и орёт AHL/vertical aim: FDL в FRM LWR_AHL_TYP=ohne (с бэкапом)",
+          "detail": "Только для фар без адаптивa. Имена параметров сверьте в CAFD.",
+          "uncertain": true,
+          "uncertainNote": "Не отключайте проверки ламп «наугад» — сначала диагностика."
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "title": "Шаг 4. Регулировка и приёмка",
+      "intro": null,
+      "steps": [
+        {
+          "id": "aim-wall",
+          "title": "Выставьте луч по стене / на стенде",
+          "detail": "После замены фар обязательно. Иначе слепите встречку.",
+          "warning": "Безопасность на дороге."
+        },
+        {
+          "id": "aim-check",
+          "title": "Проверьте ближний, дальний, ДХО, поворотники, нет ли CCM",
+          "detail": "Сохраните финальные FA и .ncd в бэкап."
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    { "title": "Открыли чеклист F10 вместо F30", "detail": "Кузова разные. Этот сценарий — F30/F3x." },
+    { "title": "Воткнули LED до coding FRM", "detail": "Риск сжечь фары." },
+    { "title": "Оставили 522 вместе с LED-опцией", "detail": "Конфликт типа света." },
+    { "title": "Не сделали ISTA learning", "detail": "Частичная работа / ошибки." }
+  ],
+  "openQuestions": [
+    "Pre-LCI или LCI?",
+    "552 adaptive или 5A2 non-adaptive?",
+    "Какие 522/524 сейчас в FA?"
+  ],
+  "references": [
+    { "title": "F30 xenon→LCI LED coding discussion", "url": "https://cartechnology.co.uk/showthread.php?tid=108586" }
+  ]
+}
