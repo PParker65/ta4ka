@@ -130,6 +130,10 @@ export function parseQuery(rawQuery, vin, platforms) {
   if (intents.includes("headlights_led") && /фар/.test(q)) {
     intents = intents.filter((i) => i !== "flash");
   }
+  // отчёт E-Sys / Lite / HTTP 190 — troubleshooting важнее generic flash
+  if (intents.includes("troubleshoot_mgu_flash")) {
+    intents = intents.filter((i) => i !== "flash");
+  }
 
   const missing = [];
   if (!intents.length) missing.push("задача");
