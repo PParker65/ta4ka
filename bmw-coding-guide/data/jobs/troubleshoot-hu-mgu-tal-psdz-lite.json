@@ -1,6 +1,6 @@
 {
   "id": "troubleshoot-hu-mgu-tal-psdz-lite",
-  "title": "Ошибка TAL HU_MGU: HTTP update + «файлов нет в PSdZData Lite»",
+  "title": "HU_MGU: ошибка flash — вернуть как было + Lite/HTTP 190",
   "status": "ready",
   "category": "troubleshooting",
   "locale": "ru",
@@ -11,7 +11,7 @@
     "system": "E-Sys TAL-Processing → прошивка HU_MGU (0x63)",
     "goal": "Понять красный отчёт и что делать дальше — без повторных опасных попыток"
   },
-  "summary": "Если в отчёте E-Sys написано FinishedWithError на HU_MGU, «Problem during HTTP software update» и отдельно «файлов нет в вашей PSdZData (Lite…)» — это почти всегда не «сломался экран», а две связанные причины: (1) у вас стоит PSdZData Lite без файлов прошивки; (2) HTTP-заливка на MGU оборвалась/не стартовала нормально. Напряжение 14 В при этом может быть в порядке. Пока не поставите PSdZData Full и не укажете путь к ней — повторять TAL бессмысленно и рискованно.",
+  "summary": "После FinishedWithError на HU_MGU: как проверить экран, стереть ошибки ISTA, откатить NCD; и почему Lite/HTTP 190 нельзя «дожать» flash.",
   "codingVsFlash": {
     "verdict": "Сейчас прошивка НЕ получится на Lite. Для русского меню часто хватает coding (+ signed NCD), без полного flash HU.",
     "coding": "Меню языков: FA +6UD и Code NCD на HU/DKOMBI. Lite для этого обычно достаточно.",
@@ -192,5 +192,6 @@
       "title": "ESysUltra Online Services (NCD)",
       "url": "https://os.esysultra.com/info"
     }
-  ]
+  ],
+  "searchText": " вернуть обратно откат восстановить экран чёрный экран rollback restore"
 }
