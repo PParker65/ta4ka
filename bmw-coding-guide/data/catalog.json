@@ -5,6 +5,42 @@
   "disclaimer": "Только для владельца своего автомобиля (DIY). Ошибка кодирования/прошивки может повредить блок, разрядить АКБ или нарушить гарантию. Сначала бэкап FA/NCD/FSC. TokenMaster мёртв. Файлы и подписи — из платных/понятных источников (ESysUltra Online Services и т.п.). Не всё BMW покрыто: готовы сценарии помечены «готов», остальные — честные заготовки.",
   "jobs": [
     {
+      "id": "troubleshoot-hu-mgu-tal-psdz-lite",
+      "file": "jobs/troubleshoot-hu-mgu-tal-psdz-lite.json",
+      "title": "Ошибка TAL HU_MGU: Lite PSdZData / HTTP 190",
+      "short": "FinishedWithError на прошивке экрана: нет файлов в Lite + HTTP update",
+      "category": "troubleshooting",
+      "status": "ready",
+      "tags": [
+        "HU_MGU",
+        "TAL",
+        "PSdZData",
+        "Lite",
+        "HTTP",
+        "G42",
+        "troubleshooting"
+      ],
+      "keywords": [
+        "hu_mgu",
+        "0x63",
+        "tal",
+        "finishedwitherror",
+        "http software update",
+        "190",
+        "psdzdata lite",
+        "lite",
+        "файлов нет",
+        "прошивка по",
+        "отчёт о работе",
+        "negative response",
+        "sgbmid",
+        "swfk",
+        "g42",
+        "прошивка экрана",
+        "mgu flash"
+      ]
+    },
+    {
       "id": "g42-2023-us-russian-language",
       "file": "jobs/g42-2023-us-russian-language.json",
       "title": "G42 США 2023 → русский язык (iDrive 8)",

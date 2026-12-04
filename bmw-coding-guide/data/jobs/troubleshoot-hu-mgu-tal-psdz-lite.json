@@ -1,0 +1,160 @@
+{
+  "id": "troubleshoot-hu-mgu-tal-psdz-lite",
+  "title": "Ошибка TAL HU_MGU: HTTP update + «файлов нет в PSdZData Lite»",
+  "status": "ready",
+  "category": "troubleshooting",
+  "locale": "ru",
+  "vehicle": {
+    "series": "G42 / G-серия с HU_MGU (iDrive 8)",
+    "modelYear": "любой с MGU",
+    "market": "любой",
+    "system": "E-Sys TAL-Processing → прошивка HU_MGU (0x63)",
+    "goal": "Понять красный отчёт и что делать дальше — без повторных опасных попыток"
+  },
+  "summary": "Если в отчёте E-Sys написано FinishedWithError на HU_MGU, «Problem during HTTP software update» и отдельно «файлов нет в вашей PSdZData (Lite…)» — это почти всегда не «сломался экран», а две связанные причины: (1) у вас стоит PSdZData Lite без файлов прошивки; (2) HTTP-заливка на MGU оборвалась/не стартовала нормально. Напряжение 14 В при этом может быть в порядке. Пока не поставите PSdZData Full и не укажете путь к ней — повторять TAL бессмысленно и рискованно.",
+  "codingVsFlash": {
+    "verdict": "Сейчас прошивка НЕ получится на Lite. Для русского меню часто хватает coding (+ signed NCD), без полного flash HU.",
+    "coding": "Меню языков: FA +6UD и Code NCD на HU/DKOMBI. Lite для этого обычно достаточно.",
+    "flash": "Нужен PSdZData Full. Для речи — точечно SWFK (например русская речь), не обязательно лить весь HU «как дилер».",
+    "mapsNote": null
+  },
+  "prerequisites": [
+    "Прочитать отчёт целиком: блок 0x63 HU_MGU, шаг «прошивка ПО»",
+    "Не запускать TAL снова, пока путь PSdZData = Lite",
+    "Зарядное можно оставить (14 В — хорошо)"
+  ],
+  "purchases": [
+    {
+      "item": "PSdZData Full (не Lite), версия ≥ I-Step машины",
+      "why": "Lite не содержит контейнеры прошивки. E-Sys прямо пишет: файлов нет в Lite.",
+      "where": "Коммерческие библиотеки (напр. CarSoftz Download Lifetime Access ≈ $39 + скачивание Full). Это не BMW AG — покупайте осознанно. Версия пакета не старше ПО авто (лучше новее).",
+      "priceApprox": "доступ к библиотеке ≈ $39; сам Full — десятки–100+ ГБ на SSD",
+      "link": "https://carsoftz.com/product/download-lifetime-access",
+      "howToBuy": "1) Купите доступ\n2) Скачайте PSdZData Full актуальной ветки под ваш E-Sys 25.x\n3) Распакуйте 7-Zip на SSD, например D:\\psdzdata_full\\\n4) В E-Sys / E-Sys MAX укажите путь именно на Full (не на Lite)\n5) Перезапустите E-Sys и снова Read SVT",
+      "whatYouGet": "Папка psdzdata с файлами прошивок (в т.ч. SWFK для HU)",
+      "whereToPutOnPc": "Отдельный диск/папка, например D:\\psdzdata_full\\ — в настройках E-Sys путь должен указывать сюда"
+    },
+    {
+      "item": "Если цель — только русский в меню: signed NCD (Secure Coding), без flash",
+      "why": "На G42 ID8 меню часто включается coding’ом. Flash нужен, если нет language/speech pack или нужен голос.",
+      "where": "ESysUltra Online Services SecureCoding ≈ 20 credits ≈ €20 за успешный запрос",
+      "priceApprox": "~€20 / запрос; заложите 2 ECU ≈ €40–60",
+      "link": "https://os.esysultra.com/info",
+      "howToBuy": "Credits → OnlineKey+PIN → SecureCoding → FA+SVT → скачать .ncd → Code NCD",
+      "whatYouGet": ".ncd",
+      "whereToPutOnPc": "C:\\Data\\NCD\\VIN\\"
+    }
+  ],
+  "vinNotes": "VIN из отчёта (…8C99835) сохраните. I-Step смотрите в VCM/после Read — под него берите Full.",
+  "phases": [
+    {
+      "id": "read-report",
+      "title": "Шаг 0. Что сказал отчёт (простыми словами)",
+      "intro": "Две строки «Почему» — это два сигнала, не две разные машины.",
+      "steps": [
+        {
+          "id": "rr-1",
+          "title": "Строка про Lite / «файлов нет в PSdZData»",
+          "detail": "E-Sys пытался прошить HU_MGU, но в папке данных нет нужных файлов прошивки.\nLite = только coding.\nFull = coding + flash.\nПока путь указывает на Lite (в отчёте часто видно вроде D:\\…Lite…) — flash HU невозможен.",
+          "warning": "Не жмите Start TAL снова на Lite."
+        },
+        {
+          "id": "rr-2",
+          "title": "Строка HTTP software update / Errorcode 190",
+          "detail": "Прошивка MGU идёт по HTTP через ENET. Ошибка 190 = сбой обновления по сети (обрыв, таймаут, антивирус, нестабильный адаптер) ИЛИ следствие того, что пакет/сессия уже битая из‑за отсутствия файлов.\nСначала чините PSdZData Full, потом стабильность ENET."
+        },
+        {
+          "id": "rr-3",
+          "title": "Питание: если KL30 ~14.0 V — это не причина падения",
+          "detail": "Зарядное работает. Проблема в данных/связи flash, не в «севшей батарее» на этом скрине."
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "title": "Шаг 1. Зачем вы вообще шили HU?",
+      "intro": "От ответа зависит, нужен ли Full flash.",
+      "steps": [
+        {
+          "id": "dec-lang",
+          "title": "Если хотели русский язык в меню — сначала coding, не полный flash",
+          "detail": "Откройте сценарий G42 → русский язык: FA −853 +6UD, signed NCD, Code NCD.\nFlash речи (SWFK) — только если после coding русского нет или нужен голос."
+        },
+        {
+          "id": "dec-full",
+          "title": "Если цель была именно прошивка/обновление ПО экрана — нужен Full и чистый TAL",
+          "detail": "Поставьте Full, пересчитайте TAL, фильтруйте только нужные файлы HU, не «весь автомобиль»."
+        }
+      ]
+    },
+    {
+      "id": "fix-psdz",
+      "title": "Шаг 2. Поставить PSdZData Full и проверить путь",
+      "intro": null,
+      "steps": [
+        {
+          "id": "fix-install",
+          "title": "Скачайте и распакуйте Full на SSD, укажите путь в E-Sys MAX",
+          "detail": "После смены пути: закрыть E-Sys полностью (Task Manager → java/javaw) → открыть снова → Connect → Read FA/SVT.\nВ настройках не должно остаться …\\Lite\\."
+        },
+        {
+          "id": "fix-verify",
+          "title": "Проверка: при расчёте Target для HU видны SWFK/контейнеры, а не пустота",
+          "detail": "Если файлов по-прежнему нет — неверная версия Full / кривой путь / неполная распаковка."
+        }
+      ]
+    },
+    {
+      "id": "fix-http",
+      "title": "Шаг 3. Перед следующим flash HU — стабильный ENET",
+      "intro": "Только после Full.",
+      "steps": [
+        {
+          "id": "http-1",
+          "title": "Проводной ENET, VPN выкл, антивирус/firewall не режут Java E-Sys",
+          "detail": "На время flash можно разрешить javaw из папки E-Sys.\nНоут от розетки, сон Windows выключить."
+        },
+        {
+          "id": "http-2",
+          "title": "Адаптер в 169.254.x.x; для длинного flash иногда фиксируют IP в этой подсети",
+          "detail": "APIPA может пересогласоваться и рвать HTTP. Некоторые ставят статику 169.254.x.x / 255.255.0.0.\nMaintainer оставить."
+        },
+        {
+          "id": "http-3",
+          "title": "TAL только нужные операции HU; не прерывать",
+          "detail": "Снимите лишние галочки. Не трогайте кабель. После успеха — coding при необходимости.",
+          "warning": "Повторный Start на Lite = снова та же ошибка."
+        }
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "title": "Думать, что Error 190 = обязательно «мертвый экран»",
+      "detail": "Часто сессия flash не стартовала из‑за Lite. Экран может быть жив."
+    },
+    {
+      "title": "Шить весь HU вместо одного SWFK",
+      "detail": "Для русского голоса обычно нужен точечный speech pack, не полный дилерский апдейт."
+    },
+    {
+      "title": "Два пути Lite и Full перепутаны в настройках",
+      "detail": "Проверьте букву диска и имя папки."
+    }
+  ],
+  "openQuestions": [
+    "Цель была русский язык / голос / полное обновление MGU?",
+    "Какой точный путь к PSdZData в настройках E-Sys сейчас?",
+    "Какой I-Step у машины?"
+  ],
+  "references": [
+    {
+      "title": "PSdZData Lite vs Full (обзор)",
+      "url": "https://esysmax.com/ru/psdzdata"
+    },
+    {
+      "title": "ESysUltra Online Services (NCD)",
+      "url": "https://os.esysultra.com/info"
+    }
+  ]
+}

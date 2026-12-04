@@ -202,6 +202,28 @@
   },
   "intents": [
     {
+      "id": "troubleshoot_mgu_flash",
+      "jobIds": [
+        "troubleshoot-hu-mgu-tal-psdz-lite",
+        "g42-2023-us-russian-language",
+        "generic-flashing"
+      ],
+      "patterns": [
+        "finishedwitherror",
+        "http software",
+        "psdzdata lite",
+        "файлов нет",
+        "hu_mgu",
+        "прошивка по",
+        "errorcode http",
+        "190",
+        "tal-processing",
+        "отчёт о работе",
+        "negative response",
+        "update failed"
+      ]
+    },
+    {
       "id": "russian_language",
       "jobIds": [
         "g42-2023-us-russian-language",
@@ -457,6 +479,26 @@
         2019,
         2020
       ]
+    },
+    "troubleshoot-hu-mgu-tal-psdz-lite": {
+      "chassis": [
+        "G42",
+        "G20",
+        "G80",
+        "G82",
+        "G01",
+        "G05",
+        "G30"
+      ],
+      "years": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
     }
   },
   "intentLabels": {
@@ -471,7 +513,8 @@
     "propiska": "Прописки блоков",
     "flash": "Прошивка ECU",
     "video": "Видео на ходу",
-    "start_stop": "Start-Stop"
+    "start_stop": "Start-Stop",
+    "troubleshoot_mgu_flash": "Ошибка прошивки HU_MGU / TAL"
   },
   "vinWmiHints": {
     "WBA": {

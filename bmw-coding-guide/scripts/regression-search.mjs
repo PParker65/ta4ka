@@ -16,6 +16,8 @@ const cases = [
   { q: 'русский M3 2017', expect: 'f8x-2015-2018-russian-language' },
   { q: 'русский язык в M3 2017', expect: 'f8x-2015-2018-russian-language' },
   { q: 'G42 русский', expect: 'g42-2023-us-russian-language' },
+  { q: 'HU_MGU FinishedWithError Lite HTTP 190', expect: 'troubleshoot-hu-mgu-tal-psdz-lite' },
+  { q: 'файлов нет в PSdZData Lite прошивка HU_MGU', expect: 'troubleshoot-hu-mgu-tal-psdz-lite' },
 ];
 
 let failed = 0;
